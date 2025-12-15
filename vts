@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vehicle Tracking System</title>
+
+    <!-- Leaflet Map Library -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+        }
+
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 22px;
+        }
+
+        #map {
+            height: 85vh;
+            width: 100%;
+        }
+
+        .info {
+            padding: 10px;
+            background: white;
+            text-align: center;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    🚘 Vehicle Tracking System
+</header>
+
+<div id="map"></div>
+
+<div class="info">
+    Vehicle ID: <b>VH-101</b> | Status: <b>Moving</b>
+</div>
+
+<script>
+    // Initialize map
+    var map = L.map("map").setView([12.9716, 77.5946], 13); // Bangalore coordinates
+
+    // Load map tiles
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: "© OpenStreetMap"
+    }).addTo(map);
+
+    // Vehicle icon
+    var vehicleIcon = L.icon({
+        iconUrl: "https://cdn-icons-png.flaticon.com/512/61/61168.png",
+        iconSize: [40, 40]
+    });
+
+    // Initial vehicle location
+    var vehicleLat = 12.9716;
+    var vehicleLng = 77.5946;
+
+    // Add marker
+    var vehicleMarker = L.marker([vehicleLat, vehicleLng], {
+        icon: vehicleIcon
+    }).addTo(map).bindPopup("Vehicle VH-101");
+
+    // Simulate vehicle movement
+    function moveVehicle() {
+        vehicleLat += (Math.random() - 0.5) * 0.001;
+        vehicleLng += (Math.random() - 0.5) * 0.001;
+
+        vehicleMarker.setLatLng([vehicleLat, vehicleLng]);
+        map.panTo([vehicleLat, vehicleLng]);
+    }
+
+    // Update vehicle position every 2 seconds
+    setInterval(moveVehicle, 2000);
+</script>
+
+</body>
+</html>
